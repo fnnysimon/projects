@@ -3,7 +3,7 @@
 > [!IMPORTANT]
 > **The problem in one sentence:** in Sim, you only see what an agent costs after it has run, so before deploying it a builder can't know what it will cost per month or what drives the bill, and the budget owner has no reliable figure to approve.
 
-> **Proposed PR for [Sim](https://github.com/simstudioai/sim)**, second version: the same pre-deploy cost check as the [first proposal](../V1%20proposition-reel/README.md), rebuilt around the builder's experience. You pick what the agent does and which model it uses, and the token counts are filled in for you.
+> **Proposed PR for [Sim](https://github.com/simstudioai/sim):** a pre-deploy cost check built around the builder's experience. You pick what the agent does and which model it uses, and the token counts are filled in for you.
 >
 > **Try it:** [costly-silk.vercel.app/v2](https://costly-silk.vercel.app/v2) (working prototype, no account needed).
 
@@ -12,54 +12,53 @@
 **Sim already records the tokens of every run. This proposal uses them to show what an agent will cost before it runs.**
 
 - **The idea:** a cost check next to the Deploy button that answers "what will this agent cost per month, and why?", before any credit is spent.
-- **Where each figure comes from, most reliable first:** this agent's own runs → Sim's averages for the same model and block type → a typical value for the agent's team when there's no data yet. The page always says which one it's using.
-- **What V2 changes for the builder:** instead of 10 token numbers nobody knows before a first run, the builder makes 2 choices: **what the agent does** (its team) and **which model** it uses. The typical values fill in, and the builder can still change them.
+- **Two choices, no token numbers:** the builder picks **what the agent does** (its team or industry) and **which model** it uses. Typical values fill in, and the builder can still change them.
+- **Where each figure comes from, most reliable first:** this agent's own runs → Sim's averages for the same model and block type → a typical value for the team or industry when there's no data yet. The page always says which one it's using.
 
-| | V1 | V2 |
-|---|---|---|
-| Controls on screen before the first figure | 15 | **5 (−67%)** |
-| Token numbers the builder has to know | 10 | **0** (typical values, still editable) |
-| Source of the figure shown on the page | no | **yes**: estimate, measured or calibrated |
-| Models in the list | 4 | **99**, 7 popular ones first |
-| Result on the 6 real runs in Sim | total error 0% | **the same**: the "Email triage" profile uses the measured values |
-| Tests on the cost logic | 14 | **23** |
+| | This proposal |
+|---|---|
+| Controls on screen before the first figure | **5** |
+| Token numbers the builder has to know | **0** (typical values, still editable) |
+| Source of the figure shown on the page | **yes**: estimate, measured or calibrated |
+| Models in the list | **99**, 7 popular ones first |
+| Checked against real runs | the "Email triage" profile uses values measured on **6 real runs in Sim** |
+| Tests on the cost logic | **23** |
 
 ## 1. Problem identified
 
-**Who:** the same builder as in V1, who needs a monthly figure for a budget owner before deploying.
+**Who:** a builder who needs a monthly figure for a budget owner before deploying an agent.
 
-**What V1 asked:** to get a figure, the builder had to fill in 7 numbers per block and 3 more for the input and paid tools (screenshot in section 2).
-
-- **These numbers aren't known before the agent runs.** "Answer tokens" or "% of inputs with a long answer" only show up in Sim's logs, after the run. Asking for them before the run brings back the problem the preview is meant to solve.
+- **Cost only shows after the run.** Sim shows one total per run in the logs. There is no figure before the first run, and no split by block.
+- **The numbers a cost estimate needs aren't known before the agent runs.** Prompt length, answer length or the share of long answers only show up in Sim's logs, after the run. Asking the builder for them brings back the problem the preview is meant to solve.
 - **Token counts are jargon for a budget owner.** Someone deciding on a budget thinks in "a support agent on a small model", not "720 input tokens, 144 output tokens".
-- **4 models out of 99.** V1 listed 4 models. Most builders would look for theirs and fall back on "Other (enter prices)".
+- **Sim offers 99 models.** Prices differ by more than 100× between them, so the model choice has to be easy to find and easy to compare.
 
-## 2. Iteration: from 10 numbers to 2 choices
+## 2. Design choices: from token numbers to 2 choices
 
-| Before (V1) | After (V2) | Why |
-|---|---|---|
-| Type prompt tokens, answer tokens, long answers, tool turns | **Pick a team or an industry** (8 teams, 7 industries) | It describes the job in the builder's words, and sets typical prompt and answer lengths |
-| The same numbers for every model | **Typical values linked to the model**: light, standard or frontier, read from its family (a resold model is sized like the original), or else from its price | Frontier models get bigger contexts and often reason before answering, which is billed as output |
-| "Input and paid tools" card | **Removed**: the input is part of the typical prompt | One less card. Paid tools are rare in a first estimate. |
-| 4 models | **7 popular models first**, then all 99 models in Sim, by provider | Builders find their model without typing prices |
-| "Estimate" or "Calibrated" | **A badge for each source**: Estimate (amber), Measured (grey), Calibrated (green) | The budget owner sees at once how far to trust the figure |
-| Every field always visible | **"Adjust the numbers"**, folded. A changed field shows its typical value, and one link resets everything. | The defaults do the work, and the detail is still there when needed |
-
-| Before (V1) | After (V2) |
+| Choice | Why |
 |---|---|
-| ![V1: 7 numbers per block, plus the input and paid tools](screenshots/v2-blocks-b.png) | ![V2: pick a team (1), pick a model and see its typical values (2)](screenshots/v2-blocks-a.png) |
+| **Pick a team or an industry** (8 teams, 7 industries) | It describes the job in the builder's words, and sets typical prompt and answer lengths |
+| **Typical values linked to the model**: light, standard or frontier, read from its family (a resold model is sized like the original), or else from its price | Frontier models get bigger contexts and often reason before answering, which is billed as output |
+| **No separate input or paid-tools card**: the input is part of the typical prompt | One less card. Paid tools are rare in a first estimate. |
+| **7 popular models first**, then all 99 models in Sim, by provider | Builders find their model without typing prices |
+| **A badge for each source**: Estimate (amber), Measured (grey), Calibrated (green) | The budget owner sees at once how far to trust the figure |
+| **"Adjust the numbers"**, folded. A changed field shows its typical value, and one link resets everything. | The defaults do the work, and the detail is still there when needed |
+
+**Two choices instead of token numbers.** The builder picks a team (1) and a model (2); the typical values appear under the model.
+
+![Pick a team (1), pick a model and see its typical values (2)](screenshots/v2-blocks-a.png)
 
 **The typical values follow the model.** Here, an engineer's agent on claude-opus-5-5 (a frontier model): the tokens, the cost driver and the "what if" all update with no field to fill.
 
-![V2: the team (1) and the model (2) set the typical values; the driver sentence follows (3)](screenshots/v2-model-a.png)
+![The team (1) and the model (2) set the typical values; the driver sentence follows (3)](screenshots/v2-model-a.png)
 
 **The builder keeps control.** Each field shows its typical value once changed, and one link puts everything back.
 
-![V2: a changed field shows the typical value (4), with a link to reset all of them (5)](screenshots/v2-adjust-a.png)
+![A changed field shows the typical value (4), with a link to reset all of them (5)](screenshots/v2-adjust-a.png)
 
 **By team or by industry.** One switch changes how the profiles are grouped. A profile measured on real runs says so, and the badge next to the figure follows.
 
-![V2: the team / industry switch (6), a profile measured on real runs (7), and the badge that follows (8)](screenshots/v2-industry-a.png)
+![The team / industry switch (6), a profile measured on real runs (7), and the badge that follows (8)](screenshots/v2-industry-a.png)
 
 **To be transparent:** only the "Email triage" values (and "Banking & insurance", which reuses them) are measured, from the 6 real runs in Sim. The other profiles and the model factors are starting points, not measurements. The page says so in the badge and in the summary, and invites the builder to calibrate with 3 real runs before committing to a figure.
 
@@ -101,15 +100,15 @@ A model resold by another provider (Azure, Bedrock, Vertex, kie…) is sized lik
 
 ## 3. Proposed solution
 
-**The same pre-deploy cost check next to the Deploy button, in three choices:**
+**A pre-deploy cost check next to the Deploy button, in three choices:**
 
 1. **What does the agent do?** Pick the closest team or industry.
 2. **Which model?** One line per Agent, Router or Evaluator block, popular models first.
 3. **How often?** Runs per month, hosted or own keys, Sim plan.
 
-![V2, full page](screenshots/v2-full.png)
+![Full page](screenshots/v2-full.png)
 
-The results side stays the same as V1: what drives the cost in one sentence, the monthly figure with its range, "what if", cost per run by line, plan fit and a short summary for the budget owner. When the figure comes from typical values, the summary itself says so and asks for 3 real runs before approval, so the warning travels with the figure. A badge next to the figure says where it comes from:
+The results side shows what drives the cost in one sentence, the monthly figure with its range, "what if", cost per run by line, plan fit and a short summary for the budget owner. When the figure comes from typical values, the summary itself says so and asks for 3 real runs before approval, so the warning travels with the figure. A badge next to the figure says where it comes from:
 
 | Badge | Source | When |
 |---|---|---|
@@ -117,7 +116,7 @@ The results side stays the same as V1: what drives the cost in one sentence, the
 | **Measured · from real runs** (grey) | Values measured on real runs of the same kind of agent | Today: "Email triage" and "Banking & insurance". In Sim: averages for the same model and block type |
 | **Calibrated · n runs** (green) | This agent's own runs, pasted from Sim's logs | After 3 to 5 test runs |
 
-**Why it fits Sim better than V1**
+**Why it fits Sim**
 
 - **Sim already has the data to replace the typical values.** Sim records the input and output tokens of every run. Averaged per model and block type, they would turn most "Estimate" badges into "Measured".
 - **The model list comes from Sim's own table** (`apps/sim/providers/models.ts`), so new models and prices appear on their own.
@@ -148,11 +147,11 @@ Without the averages job, the panel still works: it uses typical values and cali
 
 - The averages job itself (it needs Sim's data and a privacy review).
 - Paid tools (still in the logic, no longer on the page).
-- Retries, fallback models and the weekly credit allowance, as in V1.
+- Retries, fallback models and the weekly credit allowance.
 
 ## 5. Let's talk
 
-V1 showed the figure could be right. V2 is about making it effortless to get. I'd love to hear how your team thinks about it. **Open to a 15-minute call** whenever suits you.
+The goal is a cost figure any builder can get in a few seconds, and any budget owner can trust. I'd love to hear how your team thinks about it. **Open to a 15-minute call** whenever suits you.
 
 - **Reply here**, or reach me on GitHub: [@fnnysimon](https://github.com/fnnysimon)
 

@@ -3,8 +3,6 @@
 > **Proposed PR for [Sim](https://github.com/simstudioai/sim)**: a pre-deploy cost check that answers "what will this agent cost per month, and why?" before the agent goes live.
 >
 > **Try it:** [costly-silk.vercel.app](https://costly-silk.vercel.app) (working prototype, no account needed)
->
-> **Second version:** [V2 proposition-reel](../V2%20proposition-reel/README.md), simpler inputs built around the builder's experience.
 
 ## Summary
 
