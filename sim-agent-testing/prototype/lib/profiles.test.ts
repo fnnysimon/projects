@@ -61,3 +61,14 @@ test("V2 blocks are priced from the catalog, not the fallback model", () => {
   const onCheapest = estimate({ ...wf, blocks: wf.blocks.map((b) => ({ ...b, modelId: "gpt-6-luna" })) });
   assert.ok(!onCheapest.whatIf.some((w) => w.label.startsWith("Every block on")));
 });
+
+test("the summary warns the budget owner when the figure comes from typical values", () => {
+  const m = findModel("gpt-6-luna")!;
+  const base: Workflow = {
+    blocks: [toBlock({ id: "b1", name: "Agent", modelId: m.id, overrides: {} }, team("support"), m)],
+    sampleInputTokens: 0, toolCallsPerRun: 0, toolUnitUsd: 0, monthlyRuns: 1000, keyMode: "hosted", plan: "pro",
+  };
+  assert.match(estimate({ ...base, basis: "typical" }).summary, /Caution: estimated from typical values/);
+  assert.doesNotMatch(estimate({ ...base, basis: "measured" }).summary, /Caution/);
+  assert.doesNotMatch(estimate({ ...base, basis: "typical", calibration: [{ inputTokens: 700, outputTokens: 150 }] }).summary, /Caution/);
+});

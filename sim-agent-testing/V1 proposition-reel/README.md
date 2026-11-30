@@ -121,8 +121,7 @@ To be transparent: the answer lengths in iteration 2 were set from these same 6 
 
 I'd love to walk you through it and hear how your team thinks about cost before deploy. **Open to a 15-minute call** whenever suits you.
 
-- **Book a call:** [to complete: booking link]
-- **Or reply here**, or reach me on GitHub: [@fnnysimon](https://github.com/fnnysimon)
+- **Reply here**, or reach me on GitHub: [@fnnysimon](https://github.com/fnnysimon)
 
 — Fanny
 

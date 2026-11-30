@@ -2,7 +2,7 @@
 
 **Live:** [costly-silk.vercel.app](https://costly-silk.vercel.app)
 
-**V2** (`/v2`, not online yet): pick a team and a model, and the token counts are filled in. See [V2 proposition-reel](../V2%20proposition-reel/).
+**V2:** [costly-silk.vercel.app/v2](https://costly-silk.vercel.app/v2). Pick a team and a model, and the token counts are filled in. See [V2 proposition-reel](../V2%20proposition-reel/).
 
 Estimates what a [Sim](https://sim.ai) workflow will cost per month, and what drives that cost, before it is deployed. Built from the V2 spec in [step D](../method/D-stress-test-the-idea/), with the V3 fixes from the real runs of [step F](../method/F-check-it-against-reality/). Unaffiliated prototype.
 

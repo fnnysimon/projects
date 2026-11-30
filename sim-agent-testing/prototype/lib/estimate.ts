@@ -52,6 +52,8 @@ export type Workflow = {
   calibration?: RealRun[] | null;
   /** V2: models the "cheaper model" what-if may pick from (default: MODELS). */
   modelPool?: ModelPrice[];
+  /** V2: "typical" when the token counts are team defaults, not measured. */
+  basis?: "typical" | "measured";
 };
 
 export type Line = { label: string; credits: number; providerUsd: number; share: number };
@@ -298,6 +300,9 @@ export function estimate(wf: Workflow): Estimate {
       ? `Split across two bills: ${Math.round(monthlyCredits).toLocaleString("en-US")} Sim credits and ${usd(expected.providerUsd * runs)} to the model provider.`
       : `Billed by Sim: ${Math.round(monthlyCredits).toLocaleString("en-US")} credits a month, on the ${PLANS[wf.plan].label.split(" ")[0]} plan.`,
     `If volume doubles: about ${usd(doubled)} a month.`,
+    ...(!calibrated && wf.basis === "typical"
+      ? ["Caution: estimated from typical values, not from this agent's runs. Calibrate with 3 real runs before approving this budget."]
+      : []),
   ].join("\n");
 
   return {

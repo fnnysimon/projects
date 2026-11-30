@@ -61,6 +61,7 @@ export function AgentCostPreviewV2() {
       ...settings,
       calibration,
       modelPool: MOST_USED,
+      basis: team.measured ? "measured" : "typical",
     }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [blocks, team, settings, calibration],

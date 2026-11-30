@@ -2,7 +2,7 @@
 
 > **Proposed PR for [Sim](https://github.com/simstudioai/sim)**, second version: the same pre-deploy cost check as the [first proposal](../V1%20proposition-reel/README.md), rebuilt around the builder's experience. You pick what the agent does and which model it uses, and the token counts are filled in for you.
 >
-> **Try it:** the V2 page is `/v2` in the [prototype](../prototype/) (not online yet).
+> **Try it:** [costly-silk.vercel.app/v2](https://costly-silk.vercel.app/v2) (working prototype, no account needed).
 
 ## Summary
 
@@ -83,7 +83,7 @@ The first version gave a reliable figure, but it asked for numbers a builder rar
 
 ![V2, full page](screenshots/v2-full.png)
 
-The results side stays the same as V1: what drives the cost in one sentence, the monthly figure with its range, "what if", cost per run by line, plan fit and a 5-line summary for the budget owner. A badge says whether the figure comes from typical values, measured values or calibrated runs.
+The results side stays the same as V1: what drives the cost in one sentence, the monthly figure with its range, "what if", cost per run by line, plan fit and a short summary for the budget owner. When the figure comes from typical values, the summary itself says so and asks for 3 real runs before approval, so the warning travels with the figure. A badge says whether the figure comes from typical values, measured values or calibrated runs.
 
 **Why it fits Sim better than V1**
 
@@ -102,8 +102,7 @@ The results side stays the same as V1: what drives the cost in one sentence, the
 
 V1 showed the figure could be right. V2 is about making it effortless to get. I'd love to hear how your team thinks about it. **Open to a 15-minute call** whenever suits you.
 
-- **Book a call:** [to complete: booking link]
-- **Or reply here**, or reach me on GitHub: [@fnnysimon](https://github.com/fnnysimon)
+- **Reply here**, or reach me on GitHub: [@fnnysimon](https://github.com/fnnysimon)
 
 — Fanny
 
