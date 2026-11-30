@@ -1,4 +1,4 @@
-# Proposal: a cost preview before deploying an agent
+# Proposal V1 : a cost preview before deploying an agent
 
 > **Proposed PR for [Sim](https://github.com/simstudioai/sim)**: a pre-deploy cost check that answers "what will this agent cost per month, and why?" before the agent goes live.
 >
