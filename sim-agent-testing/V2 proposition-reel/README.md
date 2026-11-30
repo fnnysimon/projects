@@ -1,5 +1,8 @@
 # Proposal V2: a cost preview anyone can read at a glance
 
+> [!IMPORTANT]
+> **The problem in one sentence:** in Sim, you only see what an agent costs after it has run, so before deploying it a builder can't know what it will cost per month or what drives the bill, and the budget owner has no reliable figure to approve.
+
 > **Proposed PR for [Sim](https://github.com/simstudioai/sim)**, second version: the same pre-deploy cost check as the [first proposal](../V1%20proposition-reel/README.md), rebuilt around the builder's experience. You pick what the agent does and which model it uses, and the token counts are filled in for you.
 >
 > **Try it:** [costly-silk.vercel.app/v2](https://costly-silk.vercel.app/v2) (working prototype, no account needed).
