@@ -4,7 +4,7 @@ Status: validated · [Back to the method](../README.md)
 
 **Goal:** show whether estimating an agent's cost before deploying it is a real need.
 
-Made with `/ux-superpowers`, scoped to the job "estimating an agent's cost before deploying it". Tags: **[E]** evidence (docs, code, GitHub issues, reviews, our own session), **[A]** assumption.
+A user-centred discovery in 8 steps, scoped to the job "estimating an agent's cost before deploying it". Tags: **[E]** evidence (docs, code, GitHub issues, reviews, our own session), **[A]** assumption.
 
 # UX Discovery Report: estimating an agent's cost before deploying it in Sim
 

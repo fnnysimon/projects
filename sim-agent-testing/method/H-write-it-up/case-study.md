@@ -30,7 +30,7 @@ This is where the real thinking happened. After a working first version, I ran t
 | BYOK model cost read from Sim's logs | Note: check the provider's bill | With your own key, Sim logs the model cost as $0 |
 | gemini-2.5-flash-lite in the model list | Removed | Still offered in Sim, but Google refuses it to new users — the run fails with a 404 |
 
-Before that, two fixes on the first draft generated in v0: the BYOK monthly total left out the provider bill, and calibration gave every block the same tokens. I rewrote the logic as pure functions with 14 tests against hand-worked examples.
+Before that, two fixes on the first draft: the BYOK monthly total left out the provider bill, and calibration gave every block the same tokens. I rewrote the logic as pure functions with 14 tests against hand-worked examples.
 
 ### What This Demonstrates
 

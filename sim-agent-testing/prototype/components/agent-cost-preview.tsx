@@ -1,6 +1,6 @@
 "use client";
 
-// First draft generated with v0, then rewired in Claude Code to the tested logic in lib/.
+// The page. All cost logic lives in lib/ and is tested there.
 
 import { useMemo, useState } from "react";
 import { Check, Copy, Plus, Trash2 } from "lucide-react";

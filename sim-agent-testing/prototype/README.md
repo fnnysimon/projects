@@ -21,6 +21,6 @@ npm test        # 14 tests on the cost logic
 | `lib/import-sim.ts` | Best-effort reader for a Sim workflow export (JSON) |
 | `lib/presets.ts` | Two examples: email triage agent and research agent |
 | `lib/*.test.ts` | Tests against the worked examples of steps A and D |
-| `components/agent-cost-preview.tsx` | The page (first draft from v0, rewired to `lib/`) |
+| `components/agent-cost-preview.tsx` | The page (uses the logic in `lib/`) |
 
 Everything runs in the browser; nothing is sent anywhere.

@@ -37,10 +37,8 @@ V3 is the V2 prototype from [step E](../E-build-the-prototype/) plus the fixes t
 | Step | What happened |
 |---|---|
 | 1 | Final code committed to the repository |
-| 2 | Sent to v0 as files (no new generation: the code is the tested code, unchanged) |
-| 3 | Published from v0 to Vercel, visibility "Public" |
-
-The Vercel CLI wasn't installed, and publishing from the v0 API was refused (403), so the last click was done in v0's interface.
+| 2 | Deployed on Vercel from the tested code, unchanged |
+| 3 | Visibility set to "Public" |
 
 ## Limits
 

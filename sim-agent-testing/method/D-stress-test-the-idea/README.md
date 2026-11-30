@@ -4,7 +4,7 @@ Status: validated · [Back to the method](../README.md)
 
 **Goal:** find the weak points of the [step C spec](../C-frame-it-as-a-pm/) before building, and write a stronger V2.
 
-Made with `/debatexperts`: three expert profiles critique the idea, argue with each other, then rewrite it. Figures marked *(estimate)* are computed from Sim's public prices with assumed token counts.
+Three expert profiles critique the idea, argue with each other, then rewrite it. Figures marked *(estimate)* are computed from Sim's public prices with assumed token counts.
 
 # 🗣️ Expert Panel: a pre-run cost estimator for Sim
 

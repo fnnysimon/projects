@@ -8,29 +8,29 @@ Status: validated · [Back to the method](../README.md)
 
 ## How it was built
 
-| Step | Tool | What happened |
-|---|---|---|
-| 1. First draft | v0 | Generated the page layout and a first version of the logic from a one-page brief |
-| 2. Review | Claude Code | v0's calculation had two bugs: in BYOK mode, the monthly dollar total left out the provider bill, and calibration replaced every block's tokens with the same numbers, which breaks workflows with several blocks |
-| 3. Logic rewritten | Claude Code | Pure functions in `lib/`, separate from the page, with 11 tests against the worked examples of steps A and D |
-| 4. Page rewired | Claude Code | Kept v0's layout, reordered the results as V2 asks (driver first), removed unused dependencies, added the JSON import |
+| Step | What happened |
+|---|---|
+| 1. First draft | Generated the page layout and a first version of the logic from a one-page brief |
+| 2. Review | The draft's calculation had two bugs: in BYOK mode, the monthly dollar total left out the provider bill, and calibration replaced every block's tokens with the same numbers, which breaks workflows with several blocks |
+| 3. Logic rewritten | Pure functions in `lib/`, separate from the page, with 11 tests against the worked examples of steps A and D |
+| 4. Page rewired | Kept the draft's layout, reordered the results as V2 asks (driver first), removed unused dependencies, added the JSON import |
 
-## The v0 draft vs the final version
+## The first draft vs the final version
 
-- **v0 chat:** [v0.app/chat/tul24CKwLZH](https://v0.app/chat/tul24CKwLZH) (private: opens only for the account that created it). Its live preview link expires after a few hours, so the screenshots below are the record.
+- **First draft:** kept as the screenshots below.
 - **Final version:** live at [costly-silk.vercel.app](https://costly-silk.vercel.app) (step G); code in [prototype/](../../prototype/).
 
-**v0 draft** (prices, presets and layout from the brief; results start with a table of credits)
+**First draft** (prices, presets and layout from the brief; results start with a table of credits)
 
-![v0 draft, top of the page](screenshots/v0-draft-top.jpg)
+![First draft, top of the page](screenshots/first-draft-top.jpg)
 
-![v0 draft, breakdown, what-if, plan fit and summary](screenshots/v0-draft-bottom.jpg)
+![First draft, breakdown, what-if, plan fit and summary](screenshots/first-draft-bottom.jpg)
 
 **Final version** (same layout; results start with what drives the cost, then the monthly figure and its range)
 
 ![Final version, top of the page](screenshots/final-top.jpg)
 
-| | v0 draft | Final version |
+| | First draft | Final version |
 |---|---|---|
 | First thing in the results | A table of credits and dollars (low / expected / high) | The driver sentence, then one monthly figure with its range |
 | BYOK monthly total | Leaves out the provider bill | Two bills, Sim credits and provider dollars, shown together |

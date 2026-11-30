@@ -17,7 +17,7 @@ Status: validated · [Back to the method](../README.md)
 
 **Illustrated report (the main deliverable):** [report/case-study.pdf](report/case-study.pdf) · [report/case-study.html](report/case-study.html) (one self-contained file, easy to send)
 
-A mix of `/rp` (Problem → Design decision → Scope → Iteration 1 → 2 → What this demonstrates) and `/doc` (real before/after screenshots of each version, changes circled in red and numbered). 16 pages, 15 screenshots of the v0 draft, the step E version and the final V3, each built from its saved code.
+The story (problem → design decision → scope → iteration 1 → 2 → what this demonstrates), with real before/after screenshots of each version, changes circled in red and numbered. 16 pages, 15 screenshots of the first draft, the step E version and the final V3, each built from its saved code.
 
 **Key numbers in the report**
 
@@ -28,7 +28,7 @@ A mix of `/rp` (Problem → Design decision → Scope → Iteration 1 → 2 → 
 | Error on the answer length, V2 → V3 | +177% → −17% |
 | Error on the model cost (provider bill), V2 → V3 | +120% → −9% |
 | Real runs inside the estimated range, V2 → V3 | 1/6 → 6/6 |
-| Tests on the cost logic | 0 (v0 draft) → 14 |
+| Tests on the cost logic | 0 (first draft) → 14 |
 | Error on Sim's own bill | 0% (1 credit per run, 6 of 6) |
 | Product gaps found in Sim | 3 |
 | Cost of the check | 15 free Sim credits, $0 |

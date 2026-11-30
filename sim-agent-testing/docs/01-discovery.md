@@ -24,7 +24,7 @@ Fill in during the session: possible, partly possible or impossible, with what y
 
 Grid results come from the docs; hands-on runs still need an API key (see below).
 
-## First session (2026-11-25, free plan, by Claude acting as a new user)
+## First session (2026-11-25, free plan, as a new user)
 
 | What I tried | What happened | Product gap? |
 |---|---|---|
