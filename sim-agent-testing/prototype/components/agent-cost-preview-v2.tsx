@@ -119,6 +119,13 @@ export function AgentCostPreviewV2() {
 
   const byok = settings.keyMode === "byok";
   const runs = settings.monthlyRuns;
+  // Where the figure comes from: the more measured, the more it can be trusted.
+  const source =
+    result.mode === "calibrated"
+      ? { label: `Calibrated · ${result.calibrationRuns} run${result.calibrationRuns === 1 ? "" : "s"}`, cls: "bg-ok-bg text-ok", hint: "From this agent's real runs" }
+      : team.measured
+        ? { label: "Measured · from real runs", cls: "bg-muted text-foreground", hint: "Typical values measured on 6 real runs in Sim" }
+        : { label: "Estimate · typical values", cls: "bg-warn-bg text-warn", hint: "Starting points, not measurements" };
 
   return (
     <main className="mx-auto min-h-screen w-full max-w-[1280px] px-4 py-6 sm:px-8">
@@ -163,7 +170,7 @@ export function AgentCostPreviewV2() {
             <div className="mb-4 flex items-center justify-between gap-3">
               <div>
                 <h2 className="text-base font-semibold">2. Which model?</h2>
-                <p className="mt-1 text-xs text-muted-foreground">One line per Agent, Router or Evaluator block. Most used models first.</p>
+                <p className="mt-1 text-xs text-muted-foreground">One line per Agent, Router or Evaluator block. Popular models first.</p>
               </div>
               <button type="button" onClick={() => setBlocks([...blocks, newBlock(blocks.length + 1)])}
                 className="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-border px-3 py-2 text-xs font-medium hover:bg-muted">
@@ -184,7 +191,7 @@ export function AgentCostPreviewV2() {
                         value={b.name} onChange={(e) => setBlock(b.id, { name: e.target.value })} />
                       <select aria-label={`Model for ${b.name}`} className={field} value={b.modelId}
                         onChange={(e) => setBlock(b.id, { modelId: e.target.value })}>
-                        <optgroup label="Most used">
+                        <optgroup label="Popular across AI apps">
                           {MOST_USED.map((x) => <option key={x.id} value={x.id}>{x.label} · {x.provider}</option>)}
                         </optgroup>
                         {PROVIDERS.map((p) => (
@@ -297,10 +304,8 @@ export function AgentCostPreviewV2() {
           <div className={card}>
             <div className="mb-3 flex items-center justify-between">
               <h2 className="text-base font-semibold">What drives the cost</h2>
-              <span className="rounded-full bg-muted px-2.5 py-1 text-xs font-medium">
-                {result.mode === "calibrated"
-                  ? `Calibrated · ${result.calibrationRuns} run${result.calibrationRuns === 1 ? "" : "s"}`
-                  : team.measured ? "Typical · from real runs" : "Typical values"}
+              <span className={`rounded-full px-2.5 py-1 text-xs font-medium ${source.cls}`} title={source.hint}>
+                {source.label}
               </span>
             </div>
             <p className="text-lg leading-snug">{result.driver}</p>
@@ -402,8 +407,8 @@ export function AgentCostPreviewV2() {
           </div>
 
           <p className="text-[11px] leading-relaxed text-muted-foreground">
-            Unaffiliated prototype. Prices from Sim&apos;s open-source model table; &quot;most used&quot; from the{" "}
-            <a className="underline underline-offset-2" href={USAGE_SOURCE} target="_blank" rel="noreferrer">weekly usage ranking</a>{" "}
+            Unaffiliated prototype. Prices from Sim&apos;s open-source model table; &quot;popular&quot; from OpenRouter&apos;s{" "}
+            <a className="underline underline-offset-2" href={USAGE_SOURCE} target="_blank" rel="noreferrer">weekly usage ranking</a>{" "}across AI apps,
             on {CATALOG_AS_OF}. Typical values per team are starting points, not measurements.
           </p>
         </section>

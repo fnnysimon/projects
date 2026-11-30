@@ -6,15 +6,20 @@
 
 ## Summary
 
-The first version gave a reliable figure, but it asked for numbers a builder rarely knows before a first run: prompt tokens, answer tokens, tool-call turns, how many inputs get a long answer. V2 replaces those 10 numbers with 2 choices: **what the agent does** (its team) and **which model** it uses. Each team and model pair comes with typical values the builder can still change. The most used models now come first in the list, followed by every model Sim offers.
+**Sim already records the tokens of every run. This proposal uses them to show what an agent will cost before it runs.**
+
+- **The idea:** a cost check next to the Deploy button that answers "what will this agent cost per month, and why?", before any credit is spent.
+- **Where each figure comes from, most reliable first:** this agent's own runs → Sim's averages for the same model and block type → a typical value for the agent's team when there's no data yet. The page always says which one it's using.
+- **What V2 changes for the builder:** instead of 10 token numbers nobody knows before a first run, the builder makes 2 choices: **what the agent does** (its team) and **which model** it uses. The typical values fill in, and the builder can still change them.
 
 | | V1 | V2 |
 |---|---|---|
 | Controls on screen before the first figure | 15 | **5 (−67%)** |
 | Token numbers the builder has to know | 10 | **0** (typical values, still editable) |
-| Models in the list | 4 | **99**, the 7 most used first |
+| Source of the figure shown on the page | no | **yes**: estimate, measured or calibrated |
+| Models in the list | 4 | **99**, 7 popular ones first |
 | Result on the 6 real runs in Sim | total error 0% | **the same**: the "Email triage" profile uses the measured values |
-| Tests on the cost logic | 14 | **20** |
+| Tests on the cost logic | 14 | **21** |
 
 ## 1. Problem identified
 
@@ -35,7 +40,8 @@ The first version gave a reliable figure, but it asked for numbers a builder rar
 | Type prompt tokens, answer tokens, long answers, tool turns | **Pick a team** (support, sales, marketing, product, design, engineering, finance & ops, email triage) | A team describes the job in the builder's words. It sets typical prompt and answer lengths. |
 | The same numbers for every model | **Typical values linked to the model**: light, standard or frontier, read from its price | Frontier models get bigger contexts and often reason before answering, which is billed as output |
 | "Input and paid tools" card | **Removed**: the input is part of the typical prompt | One less card. Paid tools are rare in a first estimate. |
-| 4 models | **7 most used models first**, then all 99 models in Sim, by provider | Builders find their model without typing prices |
+| 4 models | **7 popular models first**, then all 99 models in Sim, by provider | Builders find their model without typing prices |
+| "Estimate" or "Calibrated" | **A badge for each source**: Estimate (amber), Measured (grey), Calibrated (green) | The budget owner sees at once how far to trust the figure |
 | Every field always visible | **"Adjust the numbers"**, folded. A changed field shows its typical value, and one link resets everything. | The defaults do the work, and the detail is still there when needed |
 
 | Before (V1) | After (V2) |
@@ -69,36 +75,63 @@ The first version gave a reliable figure, but it asked for numbers a builder rar
 | Standard (up to $12) | ×1 | ×1 |
 | Frontier (above $12) | ×1.3 | ×1.8 |
 
-**Most used models first** (weekly token ranking on [OpenRouter](https://openrouter.ai/rankings), 2026-11-30, models also offered in Sim): deepseek-v4-flash, glm-5.3-flash, gpt-6-luna, claude-opus-5-5, glm-5.3, nemotron-3-ultra, kimi-k3. Then every current model in Sim's table, by provider, with deprecated models left out.
+**Popular across AI apps, first** (weekly token ranking on [OpenRouter](https://openrouter.ai/rankings), 2026-11-30, models also offered in Sim): deepseek-v4-flash, glm-5.3-flash, gpt-6-luna, claude-opus-5-5, glm-5.3, nemotron-3-ultra, kimi-k3. Then every current model in Sim's table, by provider, with deprecated models left out. In Sim, this order would come from Sim's own usage.
 
-**To be transparent:** only the "Email triage" values are measured, from the 6 real runs in Sim. The other teams and the model factors are starting points, not measurements. The page says so, and invites the builder to calibrate with 3 real runs before committing to a figure. OpenRouter usage mostly reflects coding tools, so it's a proxy for what Sim builders use, not a measure of it.
+**To be transparent:** only the "Email triage" values are measured, from the 6 real runs in Sim. The other teams and the model factors are starting points, not measurements. The page says so in the badge and in the summary, and invites the builder to calibrate with 3 real runs before committing to a figure. OpenRouter usage mostly reflects coding tools, so it shows what is popular across AI apps, not what Sim builders use.
 
 ## 3. Proposed solution
 
 **The same pre-deploy cost check next to the Deploy button, in three choices:**
 
 1. **What does the agent do?** Pick the closest team.
-2. **Which model?** One line per Agent, Router or Evaluator block, the most used models first.
+2. **Which model?** One line per Agent, Router or Evaluator block, popular models first.
 3. **How often?** Runs per month, hosted or own keys, Sim plan.
 
 ![V2, full page](screenshots/v2-full.png)
 
-The results side stays the same as V1: what drives the cost in one sentence, the monthly figure with its range, "what if", cost per run by line, plan fit and a short summary for the budget owner. When the figure comes from typical values, the summary itself says so and asks for 3 real runs before approval, so the warning travels with the figure. A badge says whether the figure comes from typical values, measured values or calibrated runs.
+The results side stays the same as V1: what drives the cost in one sentence, the monthly figure with its range, "what if", cost per run by line, plan fit and a short summary for the budget owner. When the figure comes from typical values, the summary itself says so and asks for 3 real runs before approval, so the warning travels with the figure. A badge next to the figure says where it comes from:
+
+| Badge | Source | When |
+|---|---|---|
+| **Estimate · typical values** (amber) | The team's typical values, adjusted for the model | No real data yet |
+| **Measured · from real runs** (grey) | Values measured on real runs of the same kind of agent | Today: the "Email triage" profile. In Sim: averages for the same model and block type |
+| **Calibrated · n runs** (green) | This agent's own runs, pasted from Sim's logs | After 3 to 5 test runs |
 
 **Why it fits Sim better than V1**
 
-- **Sim already has the data to replace the typical values.** Sim records the input and output tokens of every run. Averaged per block type and per model across workspaces, they would turn "typical" into "measured", with no change to the page.
+- **Sim already has the data to replace the typical values.** Sim records the input and output tokens of every run. Averaged per model and block type, they would turn most "Estimate" badges into "Measured".
 - **The model list comes from Sim's own table** (`apps/sim/providers/models.ts`), so new models and prices appear on their own.
 - **The workflow already knows the models**, so in Sim only step 1 (the team) and the volume would be left to the builder.
 
+## 4. What Sim would need to build
+
+The prototype runs entirely in the browser. Bringing it into Sim is mostly reusing what exists, plus one new piece of data work.
+
+| Piece | Already in Sim? | Work |
+|---|---|---|
+| Pricing rules and model prices | **Yes**: `apps/sim/providers/models.ts`, `apps/sim/lib/billing/constants.ts` | None: read them instead of the prototype's snapshot |
+| Blocks, models, prompts and loops of the workflow | **Yes**: in the workflow state | Read them, instead of asking the builder |
+| Tokens per run | **Yes**: recorded in the logs | Use them for the "Calibrated" source: the builder picks runs instead of pasting numbers |
+| Cost logic | No | Port the pure functions from `lib/` (21 tests come with them) |
+| The panel next to Deploy | No | One panel: the driver sentence, monthly figure, range, badge, "what if", summary |
+| Averages per model and block type | No | **New:** a periodic job that averages input and output tokens per model and block type, across workspaces |
+
+**Limits for the averages job**
+
+- **Averages only:** token counts per model and block type, never prompts, inputs or answers.
+- **A minimum sample:** an average is shown only when it comes from enough workspaces, so no single workspace can be identified.
+- **Opt-out** per workspace, and a privacy review before it ships.
+
+Without the averages job, the panel still works: it uses typical values and calibration, as the prototype does today.
+
 **Out of scope for this PR**
 
-- Typical values measured from Sim's real usage (the next step, which needs Sim's data).
+- The averages job itself (it needs Sim's data and a privacy review).
 - Grouping by industry rather than by team.
 - Paid tools (still in the logic, no longer on the page).
 - Retries, fallback models and the weekly credit allowance, as in V1.
 
-## 4. Let's talk
+## 5. Let's talk
 
 V1 showed the figure could be right. V2 is about making it effortless to get. I'd love to hear how your team thinks about it. **Open to a 15-minute call** whenever suits you.
 

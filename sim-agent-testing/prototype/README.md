@@ -11,7 +11,7 @@ Estimates what a [Sim](https://sim.ai) workflow will cost per month, and what dr
 ```
 npm install
 npm run dev     # http://localhost:3000
-npm test        # 20 tests on the cost logic
+npm test        # 21 tests on the cost logic
 ```
 
 ## Structure

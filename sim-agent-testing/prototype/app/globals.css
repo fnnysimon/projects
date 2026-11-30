@@ -9,6 +9,8 @@
   --color-muted-foreground: var(--muted-foreground);
   --color-warn: var(--warn);
   --color-warn-bg: var(--warn-bg);
+  --color-ok: var(--ok);
+  --color-ok-bg: var(--ok-bg);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
@@ -25,6 +27,8 @@
   --muted-foreground: #6b6b73;
   --warn: #92400e;
   --warn-bg: #fffbeb;
+  --ok: #166534;
+  --ok-bg: #f0fdf4;
   --border: #e4e4e7;
   --input: #d4d4d8;
   --ring: #71717a;
