@@ -2,7 +2,7 @@
 
 > **Proposed PR for [Sim](https://github.com/simstudioai/sim)**, second version: the same pre-deploy cost check as the [first proposal](../V1%20proposition-reel/README.md), rebuilt around the builder's experience. You pick what the agent does and which model it uses, and the token counts are filled in for you.
 >
-> **Try it:** the V2 page is `/v2` in the [prototype](../prototype/) (not online yet). V1 is live at [costly-silk.vercel.app](https://costly-silk.vercel.app).
+> **Try it:** the V2 page is `/v2` in the [prototype](../prototype/) (not online yet).
 
 ## Summary
 
