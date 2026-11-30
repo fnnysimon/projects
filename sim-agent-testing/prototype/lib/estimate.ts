@@ -10,6 +10,7 @@ import {
   type PlanId,
   USD_PER_CREDIT,
 } from "./prices.ts";
+import { findModel } from "./catalog.ts";
 
 export type KeyMode = "hosted" | "byok";
 
@@ -49,6 +50,8 @@ export type Workflow = {
   plan: PlanId;
   /** V3: several real runs; their average replaces the estimated tokens. */
   calibration?: RealRun[] | null;
+  /** V2: models the "cheaper model" what-if may pick from (default: MODELS). */
+  modelPool?: ModelPrice[];
 };
 
 export type Line = { label: string; credits: number; providerUsd: number; share: number };
@@ -90,7 +93,7 @@ export function priceOf(block: Block): ModelPrice {
       output: block.customOutput ?? 0,
     };
   }
-  return MODELS.find((m) => m.id === block.modelId) ?? MODELS[0];
+  return MODELS.find((m) => m.id === block.modelId) ?? findModel(block.modelId) ?? MODELS[0];
 }
 
 /** Tokens for one pass through a block, including tool-call turns. */
@@ -218,7 +221,7 @@ export function estimate(wf: Workflow): Estimate {
   const monthly = { low: low.totalUsd * runs, expected: expected.totalUsd * runs, high: high.totalUsd * runs };
 
   // What if
-  const cheapest = [...MODELS].sort((a, b) => a.input + a.output - (b.input + b.output))[0];
+  const cheapest = [...(wf.modelPool?.length ? wf.modelPool : MODELS)].sort((a, b) => a.input + a.output - (b.input + b.output))[0];
   const variants: { label: string; wf: Workflow }[] = [
     { label: "Volume doubles", wf: { ...wf, monthlyRuns: runs * 2 } },
     {
@@ -233,6 +236,8 @@ export function estimate(wf: Workflow): Estimate {
   const hasLoop = wf.blocks.some((b) => b.loopIterations > 1);
   const whatIf = variants
     .filter((v) => hasLoop || v.label !== "Loop iterations halved")
+    // V2: no "cheaper model" line when every block already uses it
+    .filter((v) => !v.label.startsWith("Every block on") || wf.blocks.some((b) => b.modelId !== cheapest.id))
     .map((v) => {
       const m = runCost(v.wf, EXPECTED, scale).totalUsd * Math.max(0, v.wf.monthlyRuns);
       return { label: v.label, monthlyUsd: m, delta: monthly.expected > 0 ? m / monthly.expected - 1 : 0 };
