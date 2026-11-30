@@ -21,3 +21,4 @@ Each step is validated before moving to the next one, and saved here.
 | [F. Check it against reality](F-check-it-against-reality/) | Validated |
 | [G. Publish (final version)](G-publish/) | Validated |
 | [H. Write it up](H-write-it-up/) | Validated |
+| [I. Audit the solution after launch](I-audit-after-launch/) | Done |

@@ -149,6 +149,8 @@ Without the averages job, the panel still works: it uses typical values and cali
 - Paid tools (still in the logic, no longer on the page).
 - Retries, fallback models and the weekly credit allowance.
 
+**Would it solve the problem once shipped?** Mostly: the *before* and the *why*, fully; a *reliable* figure, only with real runs. The open points (the monthly volume, the range, estimated vs actual after Deploy) and how to measure success are in the [audit after launch](../method/I-audit-after-launch/README.md).
+
 ## 5. Let's talk
 
 The goal is a cost figure any builder can get in a few seconds, and any budget owner can trust. I'd love to hear how your team thinks about it. **Open to a 15-minute call** whenever suits you.
