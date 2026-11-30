@@ -33,6 +33,17 @@
 - **Token counts are jargon for a budget owner.** Someone deciding on a budget thinks in "a support agent on a small model", not "720 input tokens, 144 output tokens".
 - **Sim offers 99 models.** Prices differ by more than 100× between them, so the model choice has to be easy to find and easy to compare.
 
+**Already requested on similar products.** No Sim user has asked for a pre-run estimate on GitHub yet. These feature requests come from products close to Sim (AI agents, credits, shared team budgets). The goal is to **anticipate a problem Sim's users are likely to hit**, since users of these products have already run into it.
+
+| Product | What users ask for | Signal |
+|---|---|---|
+| [Cursor](https://forum.cursor.com/t/pre-execution-cost-estimate-confirmation-for-expensive-operations/160376) (May 2026) | The estimated cost **before** an action, with a confirmation above a threshold the user sets | Cursor's team replied that users have asked for this before, and that it's on their radar |
+| [Figma](https://forum.figma.com/suggest-a-feature-11/ai-credits-consumption-ai-credit-estimator-59728) (Nov 2026) | An AI credit estimator before an agent request, then approve or cancel. One question cost 2,298 credits. | A second user's company shares credits across the team: the budget owner's case |
+| [OpenAI developer forum](https://community.openai.com/t/how-do-you-forecast-what-an-ai-feature-will-actually-cost-before-you-build-it/1382064) (May 2026) | How to forecast what an AI feature will cost before building it; the real bill was nothing like the estimate | 25 likes, 666 views |
+| [n8n](https://community.n8n.io/t/n8n-ai-cost-estimator-workflow/277203) | A user built their own AI cost estimator, because n8n has none | Users also ask n8n for the tokens used by agents, after the run |
+
+The same objection comes up on Cursor and Figma: an exact figure before the run is hard, because it depends on what the agent does. This proposal answers it with a range, a source badge and calibration on 3 real runs.
+
 ## 2. Design choices: from token numbers to 2 choices
 
 | Choice | Why |
