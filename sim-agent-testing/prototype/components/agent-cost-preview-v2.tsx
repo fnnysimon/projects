@@ -10,6 +10,7 @@ import { importSimExport } from "@/lib/import-sim.ts";
 import { CATALOG_AS_OF, MOST_USED, OTHER_MODELS, USAGE_SOURCE, findModel } from "@/lib/catalog.ts";
 import { PLANS, PRICES_SOURCE, type PlanId } from "@/lib/prices.ts";
 import {
+  INDUSTRIES,
   TEAMS,
   TIER_FACTORS,
   tierOf,
@@ -40,6 +41,7 @@ const newBlock = (n: number): SimpleBlock => ({ id: `b${nextId++}`, name: `Agent
 type Settings = { monthlyRuns: number; keyMode: Workflow["keyMode"]; plan: PlanId };
 
 export function AgentCostPreviewV2() {
+  const [groupBy, setGroupBy] = useState<"team" | "industry">("team");
   const [teamId, setTeamId] = useState("support");
   const [blocks, setBlocks] = useState<SimpleBlock[]>([{ id: "b1", name: "Agent", modelId: DEFAULT_MODEL, overrides: {} }]);
   const [settings, setSettings] = useState<Settings>({ monthlyRuns: 1000, keyMode: "hosted", plan: "pro" });
@@ -49,7 +51,12 @@ export function AgentCostPreviewV2() {
   const [importMsg, setImportMsg] = useState<{ ok: boolean; lines: string[] } | null>(null);
   const [copied, setCopied] = useState(false);
 
-  const team = TEAMS.find((t) => t.id === teamId)!;
+  const profiles = groupBy === "team" ? TEAMS : INDUSTRIES;
+  const team = profiles.find((t) => t.id === teamId) ?? profiles[0];
+  const switchGroup = (g: "team" | "industry") => {
+    setGroupBy(g);
+    setTeamId(g === "team" ? TEAMS[0].id : INDUSTRIES[0].id);
+  };
   const modelOf = (b: SimpleBlock) => findModel(b.modelId) ?? MOST_USED[0];
 
   const wf: Workflow = useMemo(
@@ -124,7 +131,7 @@ export function AgentCostPreviewV2() {
     result.mode === "calibrated"
       ? { label: `Calibrated · ${result.calibrationRuns} run${result.calibrationRuns === 1 ? "" : "s"}`, cls: "bg-ok-bg text-ok", hint: "From this agent's real runs" }
       : team.measured
-        ? { label: "Measured · from real runs", cls: "bg-muted text-foreground", hint: "Typical values measured on 6 real runs in Sim" }
+        ? { label: "Measured · from real runs", cls: "bg-muted text-foreground", hint: "Values measured on 6 real runs in Sim" }
         : { label: "Estimate · typical values", cls: "bg-warn-bg text-warn", hint: "Starting points, not measurements" };
 
   return (
@@ -146,10 +153,20 @@ export function AgentCostPreviewV2() {
         {/* ── Inputs ───────────────────────────── */}
         <section aria-label="Your agent" className="flex min-w-0 flex-col gap-5">
           <div className={card} role="radiogroup" aria-labelledby="team-title">
-            <h2 id="team-title" className="text-base font-semibold">1. What does the agent do?</h2>
-            <p className="mt-1 text-xs text-muted-foreground">Pick the closest team. It sets typical prompt and answer lengths.</p>
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <h2 id="team-title" className="text-base font-semibold">1. What does the agent do?</h2>
+              <div className="inline-flex rounded-md border border-border p-0.5 text-xs" role="group" aria-label="Group by">
+                {(["team", "industry"] as const).map((g) => (
+                  <button key={g} type="button" aria-pressed={groupBy === g} onClick={() => switchGroup(g)}
+                    className={`rounded px-2.5 py-1 font-medium ${groupBy === g ? "bg-muted text-foreground" : "text-muted-foreground hover:text-foreground"}`}>
+                    By {g}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <p className="mt-1 text-xs text-muted-foreground">Pick the closest {groupBy}. It sets typical prompt and answer lengths.</p>
             <div className="mt-4 grid gap-2 sm:grid-cols-2">
-              {TEAMS.map((t) => {
+              {profiles.map((t) => {
                 const on = t.id === teamId;
                 return (
                   <label key={t.id}
@@ -214,7 +231,7 @@ export function AgentCostPreviewV2() {
                       {v.loopIterations > 1 && <> · ×{v.loopIterations} loop</>}
                     </p>
                     <p className="mt-0.5 text-[11px] text-muted-foreground">
-                      {changed ? "Your numbers" : `Typical for ${team.label.toLowerCase()} on a ${TIER_FACTORS[tier].label}`} · ${m.input} in / ${m.output} out per 1M tokens
+                      {changed ? "Your numbers" : `Typical for ${groupBy === "team" ? team.label.toLowerCase() : team.label} on a ${TIER_FACTORS[tier].label}`} · ${m.input} in / ${m.output} out per 1M tokens
                     </p>
                     </div>
 
@@ -325,7 +342,9 @@ export function AgentCostPreviewV2() {
               <p className="mt-3 text-[11px] leading-relaxed text-muted-foreground">
                 {result.mode === "calibrated"
                   ? "Range: the cheapest and the dearest real run."
-                  : "Typical values are starting points, not measurements. Calibrate with 3 real runs for a figure you can commit to."}
+                  : team.measured
+                    ? "Measured on 6 real runs of a similar agent. Calibrate with 3 runs of yours for a figure you can commit to."
+                    : "Typical values are starting points, not measurements. Calibrate with 3 real runs for a figure you can commit to."}
               </p>
             </div>
           </div>
@@ -409,7 +428,7 @@ export function AgentCostPreviewV2() {
           <p className="text-[11px] leading-relaxed text-muted-foreground">
             Unaffiliated prototype. Prices from Sim&apos;s open-source model table; &quot;popular&quot; from OpenRouter&apos;s{" "}
             <a className="underline underline-offset-2" href={USAGE_SOURCE} target="_blank" rel="noreferrer">weekly usage ranking</a>{" "}across AI apps,
-            on {CATALOG_AS_OF}. Typical values per team are starting points, not measurements.
+            on {CATALOG_AS_OF}. Typical values per team or industry are starting points, not measurements.
           </p>
         </section>
       </div>

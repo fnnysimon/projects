@@ -22,15 +22,13 @@
 | Source of the figure shown on the page | no | **yes**: estimate, measured or calibrated |
 | Models in the list | 4 | **99**, 7 popular ones first |
 | Result on the 6 real runs in Sim | total error 0% | **the same**: the "Email triage" profile uses the measured values |
-| Tests on the cost logic | 14 | **21** |
+| Tests on the cost logic | 14 | **23** |
 
 ## 1. Problem identified
 
 **Who:** the same builder as in V1, who needs a monthly figure for a budget owner before deploying.
 
-**What V1 asked:** to get a figure, the builder had to fill in 7 numbers per block and 3 more for the input and paid tools.
-
-![V1: 7 numbers per block (1) and a separate card for the input and paid tools (2)](screenshots/v2-blocks-b.png)
+**What V1 asked:** to get a figure, the builder had to fill in 7 numbers per block and 3 more for the input and paid tools (screenshot in section 2).
 
 - **These numbers aren't known before the agent runs.** "Answer tokens" or "% of inputs with a long answer" only show up in Sim's logs, after the run. Asking for them before the run brings back the problem the preview is meant to solve.
 - **Token counts are jargon for a budget owner.** Someone deciding on a budget thinks in "a support agent on a small model", not "720 input tokens, 144 output tokens".
@@ -40,8 +38,8 @@
 
 | Before (V1) | After (V2) | Why |
 |---|---|---|
-| Type prompt tokens, answer tokens, long answers, tool turns | **Pick a team** (support, sales, marketing, product, design, engineering, finance & ops, email triage) | A team describes the job in the builder's words. It sets typical prompt and answer lengths. |
-| The same numbers for every model | **Typical values linked to the model**: light, standard or frontier, read from its price | Frontier models get bigger contexts and often reason before answering, which is billed as output |
+| Type prompt tokens, answer tokens, long answers, tool turns | **Pick a team or an industry** (8 teams, 7 industries) | It describes the job in the builder's words, and sets typical prompt and answer lengths |
+| The same numbers for every model | **Typical values linked to the model**: light, standard or frontier, read from its family (a resold model is sized like the original), or else from its price | Frontier models get bigger contexts and often reason before answering, which is billed as output |
 | "Input and paid tools" card | **Removed**: the input is part of the typical prompt | One less card. Paid tools are rare in a first estimate. |
 | 4 models | **7 popular models first**, then all 99 models in Sim, by provider | Builders find their model without typing prices |
 | "Estimate" or "Calibrated" | **A badge for each source**: Estimate (amber), Measured (grey), Calibrated (green) | The budget owner sees at once how far to trust the figure |
@@ -59,7 +57,14 @@
 
 ![V2: a changed field shows the typical value (4), with a link to reset all of them (5)](screenshots/v2-adjust-a.png)
 
-**Typical values per team and per model**
+**By team or by industry.** One switch changes how the profiles are grouped. A profile measured on real runs says so, and the badge next to the figure follows.
+
+![V2: the team / industry switch (6), a profile measured on real runs (7), and the badge that follows (8)](screenshots/v2-industry-a.png)
+
+**To be transparent:** only the "Email triage" values (and "Banking & insurance", which reuses them) are measured, from the 6 real runs in Sim. The other profiles and the model factors are starting points, not measurements. The page says so in the badge and in the summary, and invites the builder to calibrate with 3 real runs before committing to a figure.
+
+<details>
+<summary><strong>Typical values per team, industry and model</strong> (click to open)</summary>
 
 | Team | What the agent does | Tokens in | Answer | Long answer | Tool turns |
 |---|---|---|---|---|---|
@@ -72,21 +77,33 @@
 | Finance & ops | Reads an invoice, extracts the fields | 2,000 | 150 | 300 (10%) | 0 |
 | **Email triage** | Sorts client emails, summarises urgent ones | **550** | **25** | **80 (20%)** | **0** |
 
-| Model size (from its output price per 1M tokens) | Tokens in | Answer |
+| Industry | What the agent does | Tokens in | Answer | Long answer | Tool turns |
+|---|---|---|---|---|---|
+| Tech & SaaS | Answers product questions from the docs | 2,500 | 300 | 700 (20%) | 1 |
+| **Banking & insurance** | Sorts client emails, summarises urgent ones | **550** | **25** | **80 (20%)** | **0** |
+| Retail & e-commerce | Answers order and return questions | 1,000 | 150 | 350 (20%) | 2 |
+| Healthcare | Summarises a patient message for the care team | 1,200 | 200 | 500 (20%) | 0 |
+| Legal | Reviews a contract clause and flags risks | 5,000 | 600 | 1,500 (25%) | 0 |
+| Media & marketing | Drafts social posts from an article | 2,000 | 500 | 1,000 (20%) | 0 |
+| Logistics | Extracts shipment details from emails | 800 | 120 | 250 (10%) | 1 |
+
+| Model size (from its family, or its output price per 1M tokens) | Tokens in | Answer |
 |---|---|---|
 | Light (up to $1.50) | ×0.8 | ×0.8 |
 | Standard (up to $12) | ×1 | ×1 |
 | Frontier (above $12) | ×1.3 | ×1.8 |
 
-**Popular across AI apps, first** (weekly token ranking on [OpenRouter](https://openrouter.ai/rankings), 2026-11-30, models also offered in Sim): deepseek-v4-flash, glm-5.3-flash, gpt-6-luna, claude-opus-5-5, glm-5.3, nemotron-3-ultra, kimi-k3. Then every current model in Sim's table, by provider, with deprecated models left out. In Sim, this order would come from Sim's own usage.
+A model resold by another provider (Azure, Bedrock, Vertex, kie…) is sized like the original: kie's claude-opus-5-5 costs $8 per 1M output tokens, but stays a frontier model.
 
-**To be transparent:** only the "Email triage" values are measured, from the 6 real runs in Sim. The other teams and the model factors are starting points, not measurements. The page says so in the badge and in the summary, and invites the builder to calibrate with 3 real runs before committing to a figure. OpenRouter usage mostly reflects coding tools, so it shows what is popular across AI apps, not what Sim builders use.
+**Popular across AI apps, first** (weekly token ranking on [OpenRouter](https://openrouter.ai/rankings), 2026-11-30, models also offered in Sim): deepseek-v4-flash, glm-5.3-flash, gpt-6-luna, claude-opus-5-5, glm-5.3, nemotron-3-ultra, kimi-k3. Then every current model in Sim's table, by provider, with deprecated models left out. OpenRouter mostly reflects coding tools, so in Sim this order would come from Sim's own usage.
+
+</details>
 
 ## 3. Proposed solution
 
 **The same pre-deploy cost check next to the Deploy button, in three choices:**
 
-1. **What does the agent do?** Pick the closest team.
+1. **What does the agent do?** Pick the closest team or industry.
 2. **Which model?** One line per Agent, Router or Evaluator block, popular models first.
 3. **How often?** Runs per month, hosted or own keys, Sim plan.
 
@@ -96,15 +113,15 @@ The results side stays the same as V1: what drives the cost in one sentence, the
 
 | Badge | Source | When |
 |---|---|---|
-| **Estimate · typical values** (amber) | The team's typical values, adjusted for the model | No real data yet |
-| **Measured · from real runs** (grey) | Values measured on real runs of the same kind of agent | Today: the "Email triage" profile. In Sim: averages for the same model and block type |
+| **Estimate · typical values** (amber) | The typical values of the team or industry, adjusted for the model | No real data yet |
+| **Measured · from real runs** (grey) | Values measured on real runs of the same kind of agent | Today: "Email triage" and "Banking & insurance". In Sim: averages for the same model and block type |
 | **Calibrated · n runs** (green) | This agent's own runs, pasted from Sim's logs | After 3 to 5 test runs |
 
 **Why it fits Sim better than V1**
 
 - **Sim already has the data to replace the typical values.** Sim records the input and output tokens of every run. Averaged per model and block type, they would turn most "Estimate" badges into "Measured".
 - **The model list comes from Sim's own table** (`apps/sim/providers/models.ts`), so new models and prices appear on their own.
-- **The workflow already knows the models**, so in Sim only step 1 (the team) and the volume would be left to the builder.
+- **The workflow already knows the models**, so in Sim only step 1 (the team or industry) and the volume would be left to the builder.
 
 ## 4. What Sim would need to build
 
@@ -115,7 +132,7 @@ The prototype runs entirely in the browser. Bringing it into Sim is mostly reusi
 | Pricing rules and model prices | **Yes**: `apps/sim/providers/models.ts`, `apps/sim/lib/billing/constants.ts` | None: read them instead of the prototype's snapshot |
 | Blocks, models, prompts and loops of the workflow | **Yes**: in the workflow state | Read them, instead of asking the builder |
 | Tokens per run | **Yes**: recorded in the logs | Use them for the "Calibrated" source: the builder picks runs instead of pasting numbers |
-| Cost logic | No | Port the pure functions from `lib/` (21 tests come with them) |
+| Cost logic | No | Port the pure functions from `lib/` (23 tests come with them) |
 | The panel next to Deploy | No | One panel: the driver sentence, monthly figure, range, badge, "what if", summary |
 | Averages per model and block type | No | **New:** a periodic job that averages input and output tokens per model and block type, across workspaces |
 
@@ -130,7 +147,6 @@ Without the averages job, the panel still works: it uses typical values and cali
 **Out of scope for this PR**
 
 - The averages job itself (it needs Sim's data and a privacy review).
-- Grouping by industry rather than by team.
 - Paid tools (still in the logic, no longer on the page).
 - Retries, fallback models and the weekly credit allowance, as in V1.
 

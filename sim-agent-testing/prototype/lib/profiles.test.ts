@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { ALL_MODELS, MOST_USED, OTHER_MODELS, findModel } from "./catalog.ts";
 import { estimate, type Workflow } from "./estimate.ts";
-import { TEAMS, tierOf, toBlock, typicalFor } from "./profiles.ts";
+import { INDUSTRIES, TEAMS, tierOf, toBlock, typicalFor } from "./profiles.ts";
 
 const team = (id: string) => TEAMS.find((t) => t.id === id)!;
 
@@ -71,4 +71,22 @@ test("the summary warns the budget owner when the figure comes from typical valu
   assert.match(estimate({ ...base, basis: "typical" }).summary, /Caution: estimated from typical values/);
   assert.doesNotMatch(estimate({ ...base, basis: "measured" }).summary, /Caution/);
   assert.doesNotMatch(estimate({ ...base, basis: "typical", calibration: [{ inputTokens: 700, outputTokens: 150 }] }).summary, /Caution/);
+});
+
+test("a resold model is sized like the original, whatever the reseller charges", () => {
+  // kie resells claude-opus-5-5 at $8 output (frontier at $20 direct)
+  assert.equal(tierOf({ id: "kie/claude-opus-5-5", output: 8 }), "frontier");
+  assert.equal(tierOf({ id: "kie/gpt-5-6-sol", output: 8.4 }), "frontier");
+  assert.equal(tierOf({ id: "bedrock/anthropic.claude-haiku-5-5", output: 0.55 }), "light");
+  // direct models and unknown resold ones still use their own price
+  assert.equal(tierOf({ id: "gemini-3.5-flash-lite", output: 2.5 }), "standard");
+  assert.equal(tierOf({ id: "nvidia/nemotron-3-ultra-550b-a55b", output: 2.2 }), "standard");
+});
+
+test("industries: banking reuses the measured email triage values", () => {
+  const banking = INDUSTRIES.find((i) => i.id === "banking")!;
+  const m = findModel("gemini-3.5-flash-lite")!;
+  assert.deepEqual(typicalFor(banking, m), typicalFor(team("email"), m));
+  assert.ok(banking.measured);
+  assert.equal(INDUSTRIES.filter((i) => i.measured).length, 1);
 });

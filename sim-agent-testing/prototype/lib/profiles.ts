@@ -7,6 +7,7 @@
 
 import type { Block } from "./estimate.ts";
 import type { ModelPrice } from "./prices.ts";
+import { ALL_MODELS } from "./catalog.ts";
 
 export type Team = {
   id: string;
@@ -101,17 +102,105 @@ export const TEAMS: Team[] = [
   },
 ];
 
+/**
+ * The same idea, grouped by industry: each industry's most typical agent.
+ * Banking reuses the measured email triage values: the agent tested in
+ * step F was a bank advisor's email triage.
+ */
+export const INDUSTRIES: Team[] = [
+  {
+    id: "tech",
+    label: "Tech & SaaS",
+    example: "Answers product questions from the docs",
+    promptTokens: 2500,
+    outputTokens: 300,
+    longAnswer: { tokens: 700, sharePct: 20 },
+    toolTurns: 1,
+  },
+  {
+    id: "banking",
+    label: "Banking & insurance",
+    example: "Sorts client emails, summarises urgent ones",
+    promptTokens: 550,
+    outputTokens: 25,
+    longAnswer: { tokens: 80, sharePct: 20 },
+    toolTurns: 0,
+    measured: true,
+  },
+  {
+    id: "retail",
+    label: "Retail & e-commerce",
+    example: "Answers order and return questions",
+    promptTokens: 1000,
+    outputTokens: 150,
+    longAnswer: { tokens: 350, sharePct: 20 },
+    toolTurns: 2,
+  },
+  {
+    id: "health",
+    label: "Healthcare",
+    example: "Summarises a patient message for the care team",
+    promptTokens: 1200,
+    outputTokens: 200,
+    longAnswer: { tokens: 500, sharePct: 20 },
+    toolTurns: 0,
+  },
+  {
+    id: "legal",
+    label: "Legal",
+    example: "Reviews a contract clause and flags risks",
+    promptTokens: 5000,
+    outputTokens: 600,
+    longAnswer: { tokens: 1500, sharePct: 25 },
+    toolTurns: 0,
+  },
+  {
+    id: "media",
+    label: "Media & marketing",
+    example: "Drafts social posts from an article",
+    promptTokens: 2000,
+    outputTokens: 500,
+    longAnswer: { tokens: 1000, sharePct: 20 },
+    toolTurns: 0,
+  },
+  {
+    id: "logistics",
+    label: "Logistics",
+    example: "Extracts shipment details from emails",
+    promptTokens: 800,
+    outputTokens: 120,
+    longAnswer: { tokens: 250, sharePct: 10 },
+    toolTurns: 1,
+  },
+];
+
 export type Tier = "light" | "standard" | "frontier";
 
+const tierFromPrice = (output: number): Tier => (output <= 1.5 ? "light" : output <= 12 ? "standard" : "frontier");
+
+/** "kie/gpt-5-6-sol", "bedrock/anthropic.claude-opus-5-5" → "gpt-5-6-sol", "claude-opus-5-5" */
+const familyKey = (id: string) =>
+  id
+    .toLowerCase()
+    .replace(/^.*\//, "")
+    .replace(/^(anthropic|openai|amazon|meta|minimax|moonshotai|zai|deepseek)\./, "")
+    .replace(/-v\d+(:\d+)?$/, "")
+    .replace(/\./g, "-");
+
 /**
- * Model size, read from its output price per 1M tokens.
+ * Model size. A model resold by another provider (Azure, Bedrock, Vertex, kie…)
+ * is sized like the original model from its family, whatever the reseller
+ * charges; otherwise the size is read from the output price per 1M tokens.
  * Light models get short, routine tasks; frontier models get bigger
  * contexts and often reason before answering (billed as output).
  */
-export function tierOf(m: Pick<ModelPrice, "output">): Tier {
-  if (m.output <= 1.5) return "light";
-  if (m.output <= 12) return "standard";
-  return "frontier";
+export function tierOf(m: Pick<ModelPrice, "output"> & { id?: string }): Tier {
+  if (m.id && /[/.]/.test(m.id.replace(/\d\.\d/g, ""))) {
+    const key = familyKey(m.id);
+    const original = ALL_MODELS.find((x) => familyKey(x.id) === key && x.id !== m.id);
+    if (original) return tierFromPrice(original.output);
+  }
+  return tierFromPrice(m.output);
 }
 
 export const TIER_FACTORS: Record<Tier, { prompt: number; output: number; label: string }> = {
@@ -126,7 +215,7 @@ export type TypicalValues = Pick<
 >;
 
 /** The defaults for one block: the team's averages, adjusted for the model's size. */
-export function typicalFor(team: Team, model: Pick<ModelPrice, "output">): TypicalValues {
+export function typicalFor(team: Team, model: Pick<ModelPrice, "output"> & { id?: string }): TypicalValues {
   const f = TIER_FACTORS[tierOf(model)];
   return {
     promptTokens: Math.round(team.promptTokens * f.prompt),
@@ -146,6 +235,6 @@ export type SimpleBlock = {
   overrides: Partial<TypicalValues>;
 };
 
-export function toBlock(b: SimpleBlock, team: Team, model: Pick<ModelPrice, "output">): Block {
+export function toBlock(b: SimpleBlock, team: Team, model: Pick<ModelPrice, "output"> & { id?: string }): Block {
   return { ...typicalFor(team, model), ...b.overrides, id: b.id, name: b.name, modelId: b.modelId };
 }
