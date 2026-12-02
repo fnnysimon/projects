@@ -19,7 +19,7 @@
 |---|---|
 | New screens | **0**: one sidebar entry, one panel, one label per Agent block |
 | New data to collect | **0** for the projection; **1 field** (the block id) for per-agent usage |
-| Requests for a cost figure that came from paying users | **7 out of 7** |
+| Requests for a cost figure on Sim's GitHub that came after paying or running agents | **4 out of 4** |
 | Pure logic for the projection and the 30-day usage | **about 120 lines**, 8 tests |
 | Parts of the problem covered | **3 out of 3**: the figure before, the driver, a figure you can trust |
 
@@ -33,9 +33,6 @@
 | [simstudioai/sim#176](https://github.com/simstudioai/sim/issues/176) | Sim's team | Show users how often and how much their executions cost | **After** |
 | [simstudioai/sim#3700](https://github.com/simstudioai/sim/issues/3700) | A cost-tool company | Already runs multi-agent workflows, asks which block costs most | **After** |
 | [simstudioai/sim#9620](https://github.com/simstudioai/sim/issues/9620) | A user | Holds 4,000 credits (Free gives 1,000) and is blocked | **After** |
-| [Cursor forum](https://forum.cursor.com/t/pre-execution-cost-estimate-confirmation-for-expensive-operations/160376) | A user | Already runs subagents, wants to avoid unexpected charges | **After** |
-| [Figma forum](https://forum.figma.com/suggest-a-feature-11/ai-credits-consumption-ai-credit-estimator-59728) | 3 users | Already use the agents; one question cost 2,298 credits | **After** |
-| [OpenAI forum](https://community.openai.com/t/how-do-you-forecast-what-an-ai-feature-will-actually-cost-before-you-build-it/1382064) | A developer | Paying API customer, surprised by the bill | **After** |
 
 **One nuance:** on the Free plan, Sim-hosted models don't run ("available on paid plans"). Someone who hasn't paid can't even measure what an agent would cost, so a need *before* paying may exist. Nobody has expressed it, though. It's an inference, so this proposal doesn't add anything to the public pricing page.
 
