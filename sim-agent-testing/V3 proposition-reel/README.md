@@ -18,7 +18,7 @@
 | | This proposal |
 |---|---|
 | New screens | **0**: one sidebar entry, one panel, one label per Agent block |
-| New data to collect | **0** for the projection; **1 field** (the block id) for per-agent usage |
+| New data to collect | **0** for the projection; per-agent usage needs a **change to how Sim records usage** (see section 5) |
 | Requests for a cost figure on Sim's GitHub that came after paying or running agents | **4 out of 4** |
 | Pure logic for the projection and the 30-day usage | **about 120 lines**, 8 tests |
 | Parts of the problem covered | **3 out of 3**: the figure before, the driver, a figure you can trust |
@@ -80,7 +80,7 @@ Sim already writes every model call and every base fee to its usage log, with th
 | Cost preview in Settings | The estimate logic, pricing each call with Sim's own `priceTokenUsage` | One sidebar entry and one link |
 | Month-end projection | Spend so far in the billing period (indexed sum) | One pure function, then one panel |
 | Workflow over 30 days | Cost and tokens per workflow, own keys included | One query by workflow |
-| Agent over 30 days | Cost and tokens per call | **One field:** the block id, written with the usage metadata. The log doesn't seem to store it today. |
+| Agent over 30 days | Cost and tokens **per model** for each run, not per block | **More than one field.** Sim records each run's usage per model, and its billing reconciliation (what is already billed vs. what is left) is keyed by model. Two blocks on the same model share one line, so splitting usage by block means changing that billing logic: the most sensitive piece of this proposal to review. |
 
 In the prototype, the projection and the 30-day usage are about 120 lines of pure logic ([`lib/usage.ts`](../prototype/lib/usage.ts)), with 8 tests ([`lib/usage.test.ts`](../prototype/lib/usage.test.ts)). The demo data follows the shape of Sim's usage log ([`lib/demo-usage.ts`](../prototype/lib/demo-usage.ts)).
 
