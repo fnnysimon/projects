@@ -101,14 +101,6 @@ In the prototype, the projection and the 30-day usage are about 120 lines of pur
 
 **Out of scope:** the public pricing page, alerts by email, spend limits (see [simstudioai/sim#9329](https://github.com/simstudioai/sim/pull/9329), which this complements: the projection gives the figure, a limit enforces it), and the weekly credit allowance.
 
-## 7. Let's talk
-
-The goal is a cost figure any builder can get before deploying, and any budget owner can trust after. I'd love to hear how your team thinks about it. **Open to a 15-minute call** whenever suits you.
-
-- **Reply here**, or reach me on GitHub: [@fnnysimon](https://github.com/fnnysimon)
-
-— Fanny
-
 ---
 
 *Unaffiliated proposal, based on Sim's public pricing docs and open-source code (usage log schema read on 2026-11-30). The demo workspace and its usage are made up.*
